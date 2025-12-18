@@ -1,0 +1,16 @@
+[project]
+name = "subscriptions"
+description = "Subscription and recurring payments system using Clarity 4"
+authors = ["Stacks Builder"]
+telemetry = false
+cache_dir = "./.cache"
+requirements = []
+
+[contracts.subscriptions]
+path = "contracts/subscriptions.clar"
+clarity_version = 4
+epoch = 3.3
+
+[repl.analysis]
+passes = ["check_checker"]
+check_checker = { trusted_sender = false, trusted_caller = false, callee_filter = false }
