@@ -169,7 +169,56 @@ All major operations emit events for monitoring:
 - ✅ Receipt generation
 - ✅ Auto-renewal toggle
 
-## 🏆 Builder Challenge Points
+## 🏆 Stacks Builder Challenge
+
+This project is built for the **Stacks Builder Challenge**. The leaderboard updates daily and tracks:
+
+### ✅ Hiro Chainhooks Integration
+- **5 event types** monitored in real-time
+- **Webhook server** for event processing
+- **Metrics tracking** for analytics
+- **Implementation:** See [CHAINHOOKS_GUIDE.md](CHAINHOOKS_GUIDE.md)
+- **Package:** [@hirosystems/chainhooks-client](https://www.npmjs.com/package/@hirosystems/chainhooks-client)
+
+### ✅ Smart Contract Activity
+- **Deployed:** Testnet block 3,701,344
+- **14 functions:** 6 public + 8 read-only
+- **6 event types** emitted
+- **Transaction fees:** Generated on every interaction
+- **Users:** Trackable via chainhooks
+
+### ✅ GitHub Contributions
+- **Public repository** with MIT license
+- **Comprehensive documentation** (README, API, Chainhooks guide)
+- **Executable scripts** for interaction
+- **AI-agent friendly** with PROJECT_METADATA.json
+- **Test coverage:** 18 test cases
+
+## 🚀 Quick Start for Builder Challenge
+
+```bash
+# Install dependencies
+npm install
+
+# Start chainhook monitor (tracks events for leaderboard)
+npm run chainhook:start
+
+# View metrics
+curl http://localhost:3000/metrics
+
+# Interact with contract
+npm run contract:interact
+```
+
+## 📊 Leaderboard Metrics
+
+Our integration tracks:
+- **Chainhook usage:** Real-time event monitoring
+- **Contract fees:** All transactions generate fees
+- **User activity:** Subscribers, merchants, renewals
+- **GitHub activity:** Public repo with docs and scripts
+
+## 🎯 Clarity 4 Features
 
 - ✅ `stacks-block-time` for period management
 - ✅ `to-ascii?` for receipts

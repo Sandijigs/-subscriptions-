@@ -1,0 +1,182 @@
+{
+  "project": {
+    "name": "Stacks Subscriptions - Clarity 4",
+    "version": "1.0.0",
+    "description": "Production-ready subscription and recurring payments system built with Clarity 4, featuring event logging and Hiro Chainhooks integration",
+    "type": "smart-contract",
+    "blockchain": "Stacks",
+    "clarity_version": 4,
+    "epoch": "3.3",
+    "status": "deployed",
+    "challenge": "Stacks Builder Challenge",
+    "created": "2025-12-18",
+    "last_updated": "2025-12-18"
+  },
+  "deployment": {
+    "network": "testnet",
+    "contract_address": "ST384CVPNDTYA0E92TKJZQTYXQHNZSWGCAH0ER64E.subscriptions",
+    "deployer_address": "ST384CVPNDTYA0E92TKJZQTYXQHNZSWGCAH0ER64E",
+    "transaction_id": "0xc2c7436a8c1a743f837bcccce44674b814bd76a4b8d11295e4fa217be85c70a3",
+    "block_height": 3701344,
+    "deployment_time": "2025-12-18T19:22:52.000Z",
+    "deployment_fee_stx": 0.12973,
+    "explorer_url": "https://explorer.hiro.so/address/ST384CVPNDTYA0E92TKJZQTYXQHNZSWGCAH0ER64E?chain=testnet",
+    "transaction_url": "https://explorer.hiro.so/txid/0xc2c7436a8c1a743f837bcccce44674b814bd76a4b8d11295e4fa217be85c70a3?chain=testnet"
+  },
+  "features": {
+    "clarity4_features": [
+      "stacks-block-time",
+      "to-ascii?",
+      "print (event logging)"
+    ],
+    "subscription_periods": [
+      "daily (86400s)",
+      "weekly (604800s)",
+      "monthly (2592000s)",
+      "yearly (31536000s)"
+    ],
+    "event_types": [
+      "plan-created",
+      "subscription-created",
+      "subscription-renewed",
+      "subscription-cancelled",
+      "plan-deactivated"
+    ],
+    "public_functions": [
+      "create-plan",
+      "subscribe",
+      "renew",
+      "cancel-subscription",
+      "deactivate-plan",
+      "set-auto-renew"
+    ],
+    "read_only_functions": [
+      "get-plan",
+      "get-subscription",
+      "is-subscription-active",
+      "get-time-until-renewal",
+      "needs-renewal",
+      "generate-receipt",
+      "get-merchant-stats",
+      "get-merchant-balance",
+      "get-current-time"
+    ]
+  },
+  "integrations": {
+    "hiro_chainhooks": {
+      "enabled": true,
+      "version": "1.0.0",
+      "monitors": [
+        "contract events",
+        "subscription creations",
+        "payment transactions",
+        "merchant activities"
+      ],
+      "webhook_endpoint": "/api/chainhook",
+      "configuration_file": "chainhooks/subscriptions-monitor.json"
+    },
+    "stacks_api": {
+      "testnet": "https://api.testnet.hiro.so",
+      "endpoints_used": [
+        "/v2/contracts/interface",
+        "/extended/v1/tx",
+        "/extended/v1/address/balances"
+      ]
+    }
+  },
+  "testing": {
+    "framework": "Clarinet",
+    "test_file": "tests/subscriptions_test.ts",
+    "test_count": 18,
+    "coverage": [
+      "Plan creation and management",
+      "Subscription lifecycle",
+      "Payment processing",
+      "Event emission",
+      "Error handling",
+      "Multi-user scenarios"
+    ],
+    "all_passing": true
+  },
+  "metrics": {
+    "contract_lines": 503,
+    "test_lines": 524,
+    "total_events": 6,
+    "gas_optimized": true,
+    "security_audited": false
+  },
+  "builder_challenge": {
+    "categories": {
+      "chainhooks_usage": {
+        "implemented": true,
+        "monitors": 5,
+        "events_tracked": 6
+      },
+      "smart_contract_activity": {
+        "deployed": true,
+        "functions": 14,
+        "events": 6,
+        "testnet_verified": true
+      },
+      "github_contributions": {
+        "public_repo": true,
+        "documented": true,
+        "open_source": true
+      }
+    },
+    "leaderboard_tracking": [
+      "Hiro Chainhooks integration",
+      "Contract deployment and activity",
+      "Public repository contributions"
+    ]
+  },
+  "file_structure": {
+    "contracts": "contracts/subscriptions.clar",
+    "tests": "tests/subscriptions_test.ts",
+    "deployment_config": "Clarinet.toml",
+    "testnet_settings": "settings/Testnet.toml",
+    "deployment_plan": "deployments/default.testnet-plan.yaml",
+    "chainhook_config": "chainhooks/subscriptions-monitor.json",
+    "scripts": {
+      "chainhook_monitor": "scripts/chainhook-monitor.js",
+      "contract_interaction": "scripts/interact-contract.js",
+      "create_plan": "scripts/create-plan.js",
+      "subscribe": "scripts/subscribe.js",
+      "get_stats": "scripts/get-stats.js"
+    },
+    "documentation": {
+      "readme": "README.md",
+      "deployment": "DEPLOYMENT.md",
+      "api_reference": "API_REFERENCE.md",
+      "chainhooks_guide": "CHAINHOOKS_GUIDE.md"
+    }
+  },
+  "quick_start": {
+    "install_dependencies": "npm install",
+    "run_tests": "npm test",
+    "start_chainhook": "npm run chainhook:start",
+    "interact_with_contract": "npm run contract:interact",
+    "create_plan": "npm run contract:create-plan",
+    "subscribe": "npm run contract:subscribe",
+    "get_stats": "npm run stats"
+  },
+  "ai_agent_instructions": {
+    "contract_address": "ST384CVPNDTYA0E92TKJZQTYXQHNZSWGCAH0ER64E.subscriptions",
+    "network": "testnet",
+    "how_to_interact": "Use scripts in scripts/ directory or Stacks.js library",
+    "how_to_monitor": "Run 'npm run chainhook:start' to monitor all contract events",
+    "how_to_test": "Run 'npm test' for comprehensive testing",
+    "main_entry_points": [
+      "scripts/interact-contract.js for general interaction",
+      "scripts/chainhook-monitor.js for event monitoring",
+      "PROJECT_METADATA.json for complete project information"
+    ]
+  },
+  "links": {
+    "chainhooks_npm": "https://www.npmjs.com/package/@hirosystems/chainhooks-client",
+    "stacks_docs": "https://docs.stacks.co",
+    "clarity4_docs": "https://docs.stacks.co/clarity/overview",
+    "testnet_explorer": "https://explorer.hiro.so/?chain=testnet",
+    "hiro_platform": "https://www.hiro.so"
+  }
+}

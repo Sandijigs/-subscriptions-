@@ -1,0 +1,45 @@
+{
+  "name": "stacks-subscriptions-clarity4",
+  "version": "1.0.0",
+  "description": "Subscription and recurring payments system using Clarity 4 with Hiro Chainhooks integration",
+  "main": "index.js",
+  "scripts": {
+    "chainhook:start": "node scripts/chainhook-monitor.js",
+    "contract:interact": "node scripts/interact-contract.js",
+    "contract:create-plan": "node scripts/create-plan.js",
+    "contract:subscribe": "node scripts/subscribe.js",
+    "stats": "node scripts/get-stats.js",
+    "test": "clarinet test",
+    "deploy:testnet": "clarinet deployments apply --testnet"
+  },
+  "keywords": [
+    "stacks",
+    "clarity",
+    "clarity4",
+    "blockchain",
+    "subscriptions",
+    "recurring-payments",
+    "web3",
+    "chainhooks",
+    "hiro"
+  ],
+  "author": "Stacks Builder",
+  "license": "MIT",
+  "dependencies": {
+    "@hirosystems/chainhooks-client": "^1.0.0",
+    "@stacks/transactions": "^6.13.0",
+    "@stacks/network": "^6.13.0",
+    "@stacks/common": "^6.13.0",
+    "dotenv": "^16.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/stacks-subscriptions-clarity4.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-username/stacks-subscriptions-clarity4/issues"
+  }
+}

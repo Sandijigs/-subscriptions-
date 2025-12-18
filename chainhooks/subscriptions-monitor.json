@@ -1,0 +1,87 @@
+{
+  "chainhook": {
+    "uuid": "subscriptions-events-monitor",
+    "name": "Subscriptions Contract Event Monitor",
+    "version": 1,
+    "chain": "stacks",
+    "network": "testnet",
+    "predicate": {
+      "scope": "contract_call",
+      "contract_identifier": "ST384CVPNDTYA0E92TKJZQTYXQHNZSWGCAH0ER64E.subscriptions",
+      "method": "*"
+    },
+    "action": {
+      "http_post": {
+        "url": "http://localhost:3000/api/chainhook",
+        "authorization_header": "Bearer YOUR_SECRET_TOKEN"
+      }
+    },
+    "start_block": 3701344
+  },
+  "monitored_events": {
+    "plan-created": {
+      "description": "Triggered when a merchant creates a new subscription plan",
+      "fields": [
+        "event",
+        "plan-id",
+        "merchant",
+        "price",
+        "period",
+        "timestamp"
+      ]
+    },
+    "subscription-created": {
+      "description": "Triggered when a user subscribes to a plan",
+      "fields": [
+        "event",
+        "subscriber",
+        "plan-id",
+        "price",
+        "period-end",
+        "auto-renew",
+        "timestamp"
+      ]
+    },
+    "subscription-renewed": {
+      "description": "Triggered when a subscription is renewed",
+      "fields": [
+        "event",
+        "subscriber",
+        "plan-id",
+        "price",
+        "new-period-end",
+        "payment-count",
+        "timestamp"
+      ]
+    },
+    "subscription-cancelled": {
+      "description": "Triggered when a user cancels their subscription",
+      "fields": [
+        "event",
+        "subscriber",
+        "plan-id",
+        "expires-at",
+        "timestamp"
+      ]
+    },
+    "plan-deactivated": {
+      "description": "Triggered when a merchant deactivates a plan",
+      "fields": [
+        "event",
+        "plan-id",
+        "merchant",
+        "timestamp"
+      ]
+    }
+  },
+  "analytics": {
+    "track_metrics": [
+      "total_plans_created",
+      "total_subscriptions",
+      "total_revenue",
+      "active_subscribers",
+      "churn_rate",
+      "average_subscription_value"
+    ]
+  }
+}
